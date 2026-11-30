@@ -1,7 +1,8 @@
-import { Component, OnInit} from '@angular/core';
+
+import { Component, OnInit } from '@angular/core';
 import { Itodo } from 'src/app/model/todointerface';
-import { UuidService } from 'src/app/services/uuid.service';
 import { SnackbarService } from 'src/app/services/snackbar.service';
+
 @Component({
   selector: 'app-todo-dashboard',
   templateUrl: './todo-dashboard.component.html',
@@ -9,31 +10,54 @@ import { SnackbarService } from 'src/app/services/snackbar.service';
 })
 export class TodoDashboardComponent implements OnInit {
 
-  todoarr:Array<Itodo>=[
+  edittodo!: Itodo;
+
+  todoarr: Array<Itodo> = [
     {
-  
-todoitem:"Crud",
-todoid:"111",
-isCompleted:true
+      todoitem: "Crud",
+      todoid: "111",
+      isCompleted: true
     },
-
     {
-  
-todoitem:"Create",
-todoid:"112",
-isCompleted:false
+      todoitem: "Create",
+      todoid: "112",
+      isCompleted: false
     }
+  ];
 
-  ]
-  constructor(private UuidService:UuidService,
-    private SnackbarService:SnackbarService
+  constructor(
+    private SnackbarService: SnackbarService
   ) { }
 
   ngOnInit(): void {
   }
-  OntoAdd(newTodoObj:Itodo):void{
-    this.todoarr.unshift(newTodoObj)
+
+  // Create
+  OntoAdd(newTodoObj: Itodo) {
+    this.todoarr.unshift(newTodoObj);
+    this.SnackbarService.showsnackBar('Todo created successfully!!');
+  }
+
+  // Edit
+  onEditTodo(todo: Itodo) {
+    this.edittodo = { ...todo };
+  }
+
+  //delete
+  onRemovetodo(id:string){
+    let index=this.todoarr.findIndex(t=>t.todoid===id)
+    this.todoarr.splice(index,1)
+        this.SnackbarService.showsnackBar('Todo Remove successfully!!');
 
   }
+
+  //update
+  Updatetodo(Updatetodo:Itodo){
+let index=this.todoarr.findIndex(t=>t.todoid===Updatetodo.todoid)
+this.todoarr[index] = Updatetodo;
+        this.SnackbarService.showsnackBar('Todo Updated successfully!!');
+
+  }
+  
 
 }

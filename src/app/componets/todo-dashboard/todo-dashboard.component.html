@@ -1,12 +1,17 @@
 <div class="row">
     <div class="col-md-6">
-        <app-todo-form (newTodoObj)="OntoAdd($event)">
-            
+        <app-todo-form
+            [onEditTodo]="edittodo"
+            (newTodoObj)="OntoAdd($event)"
+            (updateTodoObj)="Updatetodo($event)">
         </app-todo-form>
     </div>
-        <div class="col-md-6">
 
-            <app-todo-list [todos]="todoarr"></app-todo-list>
-        </div>
-    
+    <div class="col-md-6">
+        <app-todo-list
+            [todos]="todoarr"
+            (emitNewtodo)="onEditTodo($event)"
+            (Removetodo)="onRemovetodo($event)">
+        </app-todo-list>
+    </div>
 </div>
