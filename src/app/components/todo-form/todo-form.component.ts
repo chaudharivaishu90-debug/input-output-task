@@ -37,39 +37,48 @@ export class TodoFormComponent implements OnInit {
   }
 
   // Create
-  OntoAdd() {
+  // Add Todo
+OntoAdd() {
 
-    if (this.todoForm.invalid) {
-      this.todoForm.form.markAllAsTouched();
-    }
-    else {
-
-      let val = this.todoForm.form.value;
-
-      let newTodo: Itodo = {
-        todoitem: val.todoitem,
-        todoid: Date.now().toString(),
-        isCompleted: val.isCompleted === true || val.isCompleted === 'true'
-      };
-
-      this.newTodoObj.emit(newTodo);
-
-      this.todoForm.resetForm();
-    }
+  if (this.todoForm.invalid) {
+    this.todoForm.form.markAllAsTouched();
+    return;
   }
 
+  if (this.isInEditMode) {
+    this.Updatetodo();
+  } 
+  else {
 
-  //update
-  Updatetodo(){
-    let val=this.todoForm.form.value;
-    let updateobj={
-      todoitem:val.todoitem,
-      isCompleted:val.isCompleted==='true'||val.isCompleted===true,
-      todoid:this.onEditTodo.todoid
-    }
-this.updateTodoObj.emit(updateobj);
-this.todoForm.resetForm();
-this.isInEditMode = false;
+    let val = this.todoForm.form.value;
 
+    let newTodo: Itodo = {
+      todoitem: val.todoitem,
+      todoid: Date.now().toString(),
+      isCompleted: val.isCompleted === true || val.isCompleted === 'true'
+    };
+
+    this.newTodoObj.emit(newTodo);
+
+    this.todoForm.resetForm();
   }
+}
+
+
+// Update Todo
+Updatetodo() {
+
+  let val = this.todoForm.form.value;
+
+  let updateobj: Itodo = {
+    todoitem: val.todoitem,
+    isCompleted: val.isCompleted === 'true' || val.isCompleted === true,
+    todoid: this.onEditTodo.todoid
+  };
+
+  this.updateTodoObj.emit(updateobj);
+
+  this.todoForm.resetForm();
+  this.isInEditMode = false;
+}
 }
