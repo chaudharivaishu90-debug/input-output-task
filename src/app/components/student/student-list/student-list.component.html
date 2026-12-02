@@ -24,11 +24,14 @@
                     <td>{{student.email}}</td>
                     <td>{{student.mobile}}</td>
                     <td>{{student.course}}</td>
-                    <td><button mat-mini-fab color="primary">
+                    <td><button mat-mini-fab color="primary"
+                        (click)="onEdit(student.stdId)">
   <mat-icon>edit</mat-icon>
 </button>
 </td>   
-<td><button mat-mini-fab color="warn">
+<td><button mat-mini-fab color="warn"
+    (click)="onRemove(student.stdId)"
+    [disabled]="editId === student.stdId">
   <mat-icon>delete</mat-icon>
 </button></td>
                 </tr>

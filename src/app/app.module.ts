@@ -16,6 +16,8 @@ import { StudentListComponent } from './components/student/student-list/student-
 import { BlogDashboardComponent } from './components/blog/blog-dashboard/blog-dashboard.component';
 import { BlogCardComponent } from './components/blog/blog-card/blog-card.component';
 import { BlogFormComponent } from './components/blog/blog-form/blog-form.component';
+import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dialog.component';
+import { MatDialogModule } from '@angular/material/dialog';
 @NgModule({
   declarations: [
     AppComponent,
@@ -27,7 +29,8 @@ import { BlogFormComponent } from './components/blog/blog-form/blog-form.compone
     StudentListComponent,
     BlogDashboardComponent,
     BlogCardComponent,
-    BlogFormComponent
+    BlogFormComponent,
+    ConfirmDialogComponent
   ],
   imports: [
     BrowserModule,
@@ -36,7 +39,8 @@ import { BlogFormComponent } from './components/blog/blog-form/blog-form.compone
     MatButtonModule,
     MatIconModule,
     FormsModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    MatDialogModule
   ],
   providers: [],
   bootstrap: [AppComponent]

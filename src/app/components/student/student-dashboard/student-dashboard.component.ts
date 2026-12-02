@@ -8,7 +8,8 @@ import { SnackbarService } from 'src/app/services/snackbar.service';
   styleUrls: ['./student-dashboard.component.scss']
 })
 export class StudentDashboardComponent implements OnInit {
-
+  updateStudentObj: boolean = false;
+selectedStudent!: IStudent;
   studentArr: IStudent[] = [
     {
       fname: 'Rahul',
@@ -51,4 +52,40 @@ export class StudentDashboardComponent implements OnInit {
 
   }
 
+
+  onEdit(stdId: string): void {
+  this.selectedStudent = this.studentArr.find(
+    student => student.stdId === stdId
+  )!;
+}
+
+
+
+
+
+onUpdate(updatedStudent: IStudent): void {
+  let index = this.studentArr.findIndex(
+    student => student.stdId === updatedStudent.stdId
+  );
+
+  if (index !== -1) {
+    this.studentArr[index] = updatedStudent;
+
+    this._snackbar.showsnackBar(
+      `Student Updated Successfully with Id ${updatedStudent.stdId}`
+    );
+
+    this.selectedStudent = undefined!;
+    this.updateStudentObj = !this.updateStudentObj;
+  }
+}
+
+
+  onremove(stdId: string): void {
+    let index=this.studentArr.findIndex((student) => student.stdId === stdId);
+    if(index !== -1){
+      this.studentArr.splice(index, 1);
+      this._snackbar.showsnackBar(`Student Removed Successfully with Id ${stdId}`);
+    }
+}
 }
